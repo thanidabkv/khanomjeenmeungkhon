@@ -1,0 +1,97 @@
+/* Restaurant Info page (from the Figma "Hi-Fi – Restaurant Info" frame). Builds on styles.css. */
+
+/* header */
+.infohead { position: relative; min-height: 640px; display: flex; align-items: center; overflow: hidden; padding: calc(var(--nav-h) + 48px) 0 64px; }
+.infohead__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.infohead__fade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(1, 0, 1, 0.95), rgba(1, 0, 1, 0.7) 55%, rgba(1, 0, 1, 0.15)); }
+.infohead__credit { position: absolute; top: calc(var(--nav-h) + 24px); right: var(--gutter); font-size: 16px; color: var(--gray); }
+.infohead__copy { position: relative; }
+.infohead__copy .body-l, .infohead__copy .muted { max-width: 640px; }
+.infohead__copy .muted { margin-bottom: 20px; }
+.backlink { display: inline-block; margin-bottom: 40px; font: 600 14px/1 var(--f-body); color: var(--cream); text-decoration: none; }
+.backlink:hover { color: var(--copper-light); }
+.infohead__th { font: 700 clamp(44px, 5.4vw, 72px)/1.2 var(--f-thai-display); }
+.infohead__en { font: 600 clamp(24px, 2.6vw, 34px)/1.2 var(--f-latin-display); color: var(--copper-light); margin-bottom: 20px; }
+.pill { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; padding: 6px 14px 6px 12px; border-radius: 16px; background: var(--brown); font: 500 13px/1.3 var(--f-body); }
+.pill__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--copper-light); }
+
+/* quick facts band */
+.quickfacts { background: var(--brown); border-block: 1px solid var(--copper); }
+.quickfacts__row { display: grid; grid-template-columns: repeat(4, 1fr); }
+.fact { display: flex; align-items: center; gap: 16px; padding: 40px 24px; }
+.fact + .fact { border-left: 1px solid var(--copper); }
+.fact:first-child { padding-left: 0; }
+.fact__icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--copper); border-radius: 50%; background: var(--surface); }
+.fact__label { font: 600 12px/1.3 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--copper-light); }
+.fact__big { font: 600 22px/1.3 var(--f-latin-display); }
+.fact__big a, .fact__sub a { text-decoration: none; }
+.fact__sub { font-size: 15px; line-height: 1.4; opacity: .8; }
+.fact__sub span { font-size: 13px; color: rgba(239, 239, 239, 0.7); }
+
+/* full menu: three columns, Thai first, English underneath */
+.fullmenu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; }
+.fullmenu__h { display: flex; align-items: baseline; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--copper); font: 600 24px/1.3 var(--f-thai-display); }
+.fullmenu__h small { font: 500 13px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--gray); }
+.fullmenu__h + .prices { margin-top: 0; }
+.fullmenu .prices + .fullmenu__h { margin-top: 44px; }
+.fullmenu .prices { columns: 1; }
+.fullmenu .prices li { padding: 14px 0; }
+.fullmenu .item { font-size: 17px; }
+.fullmenu .price { font-size: 19px; }
+.price--ask { font: 600 15px/1.3 var(--f-body); text-align: right; }
+.star { font-style: normal; color: var(--copper); margin-right: 2px; }
+
+/* good with your plate */
+.goodwith__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.goodwith figure img { width: 100%; aspect-ratio: 302 / 220; object-fit: cover; border-radius: 8px; }
+.goodwith figcaption { display: grid; gap: 2px; margin-top: 12px; color: var(--cream); }
+.goodwith figcaption b { font: 600 18px/1.35 var(--f-thai-display); }
+.goodwith figcaption span { font-size: 14px; color: var(--gray); }
+.goodwith figcaption em { font: 600 18px/1.3 var(--f-latin-display); font-style: normal; color: var(--copper); }
+.goodwith__credit { margin-top: 28px; font-size: 16px; color: var(--gray); }
+
+/* how to order */
+.ordersteps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin: 8px 0 0; padding: 0; list-style: none; }
+.ordersteps h3 { margin-top: 14px; }
+.ordersteps__en { font: italic 400 18px/1.3 var(--f-latin-display); color: var(--copper-light); margin-bottom: 10px; }
+.ordersteps p:not(.ordersteps__en) { font-size: 16px; }
+.ordersteps .muted { margin-top: 6px; font-size: 14px; }
+
+/* getting there */
+.gettingthere { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.gettingthere__addr { font-size: 17px; margin-bottom: 22px; }
+.gettingthere__addr span { font-size: 15px; color: var(--gray); }
+.walksteps { display: grid; gap: 16px; margin: 0 0 28px; padding: 0; list-style: none; }
+.walksteps li { display: flex; gap: 16px; font-size: 16px; }
+.walksteps li > span { font: 600 16px/1.6 var(--f-latin-display); color: var(--copper); }
+.walksteps small { display: block; font-size: 14px; color: var(--gray); }
+
+/* keep exploring */
+.keepexploring { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 40px 48px; border: 1px solid var(--copper); border-radius: 12px; }
+.keepexploring .h2 { margin-bottom: 4px; }
+
+@media (max-width: 1100px) {
+  .quickfacts__row { grid-template-columns: repeat(2, 1fr); }
+  .fact:nth-child(3) { border-left: 0; padding-left: 0; }
+  .fact:nth-child(n + 3) { border-top: 1px solid var(--copper); }
+  .fullmenu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .goodwith__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gettingthere { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .infohead { min-height: 0; padding-top: calc(var(--nav-h) + 56px); }
+  .infohead__fade { background: linear-gradient(180deg, rgba(1, 0, 1, 0.75), rgba(1, 0, 1, 0.92)); }
+  .infohead__credit { top: calc(var(--nav-h) + 14px); font-size: 14px; }
+  .backlink { margin-bottom: 28px; }
+  .quickfacts__row { grid-template-columns: 1fr; }
+  .fact, .fact:first-child, .fact:nth-child(3) { padding: 22px 0; border-left: 0; }
+  .fact + .fact { border-top: 1px solid var(--copper); }
+  .fullmenu { grid-template-columns: 1fr; gap: 8px; }
+  .fullmenu .prices + .fullmenu__h, .fullmenu__col + .fullmenu__col .fullmenu__h { margin-top: 36px; }
+  .ordersteps { grid-template-columns: 1fr; gap: 32px; }
+  .keepexploring { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+}
+@media (max-width: 480px) {
+  .goodwith__row { gap: 16px; }
+  .goodwith figcaption b { font-size: 16px; }
+}

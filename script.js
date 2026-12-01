@@ -182,23 +182,29 @@ links.forEach((a) => a.addEventListener("click", () => {
 const range = $("#timeline-range");
 const frames = $$(".timeline__frame");
 const stepLabels = ["1977", "Generation to generation", "Today"];
+const tickButtons = $$(".timeline__ticks button");
+tickButtons.forEach((b) => b.addEventListener("click", () => {
+  range.value = b.dataset.step;
+  range.dispatchEvent(new Event("input"));
+}));
 range.addEventListener("input", () => {
   const step = Number(range.value);
   frames.forEach((f) => f.classList.toggle("is-active", Number(f.dataset.step) === step));
+  tickButtons.forEach((b) => b.classList.toggle("is-active", Number(b.dataset.step) === step));
   range.setAttribute("aria-valuetext", stepLabels[step]);
 });
 
 // ---------- Five pots infographic ----------
 const POTS = [
-  { th: "น้ำยากะทิ", en: "Coconut milk", color: "#e3c065", heat: 2, rich: 4, tag: "Good for first-timers", desc: "Mellow and creamy, the gentle way in.",
+  { th: "น้ำยากะทิ", en: "Coconut milk", color: "#e3c065", heat: 2, rich: 4, tag: "Good for first-timers", desc: "Mellow and creamy, the gentle way in.", ing: "Fish, coconut milk, fingerroot, lemongrass, galangal, dried chilies",
     side: { name: "ทอดมันกุ้งใบเล็บครุฑ", img: "todmun", price: "60.-", unit: "/ ชุด", why: "Crisp shrimp fritters to dip into the creamy coconut curry." } },
-  { th: "น้ำยาป่า", en: "Jungle", color: "#c8772f", heat: 5, rich: 1, tag: "Hottest", desc: "Bright and fiery, made without coconut milk.",
+  { th: "น้ำยาป่า", en: "Jungle", color: "#c8772f", heat: 5, rich: 1, tag: "Hottest", desc: "Bright and fiery, made without coconut milk.", ing: "Fish, fingerroot, lemongrass, galangal, fresh chilies (no coconut milk)",
     side: { name: "หมูกรอบ", img: "porkbelly", price: "70.-", unit: "/ ชิ้น", why: "Rich crispy pork belly balances the fire." } },
-  { th: "น้ำพริก", en: "Chili", color: "#b8442a", heat: 1, rich: 3, tag: "Mildest", desc: "Sweet and nutty, despite the name, the mildest of the five.",
+  { th: "น้ำพริก", en: "Chili", color: "#b8442a", heat: 1, rich: 3, tag: "Mildest", desc: "Sweet and nutty, despite the name, the mildest of the five.", ing: "Ground mung beans, shrimp, coconut milk, palm sugar, dried chilies",
     side: { name: "ปีกไก่ทอด", img: "friedchicken", price: "60.-", unit: "/ ชุด", why: "Fried chicken wings and a sweet sauce, an easy favourite." } },
-  { th: "แกงไตปลา", en: "Fish innards", color: "#9a6a2e", heat: 4, rich: 5, tag: "Southern classic", desc: "The bold, unapologetic Southern classic.",
+  { th: "แกงไตปลา", en: "Fish innards", color: "#9a6a2e", heat: 4, rich: 5, tag: "Southern classic", desc: "The bold, unapologetic Southern classic.", ing: "Fermented fish innards, turmeric, chilies, bamboo shoots, pumpkin, eggplant",
     side: { name: "ปลาดุกทอดขมิ้น", img: "", price: "70.-", unit: "/ ตัว", why: "Turmeric-fried catfish, the Southern way to eat ไตปลา." } },
-  { th: "น้ำยาปู", en: "Crab", color: "#d9893c", heat: 2, rich: 4, tag: "", desc: "Rich and sweet from the sea.",
+  { th: "น้ำยาปู", en: "Crab", color: "#d9893c", heat: 2, rich: 4, tag: "", desc: "Rich and sweet from the sea.", ing: "Blue swimmer crab, coconut milk, red curry paste, lemongrass, galangal",
     side: { name: "ไข่พะโล้", img: "", price: "70.-", unit: "/ ถ้วย", why: "Soft five-spice braised eggs alongside the sweet crab curry." } },
 ];
 const potButtons = $$(".pot");
@@ -216,6 +222,7 @@ function selectPot(i, { focus = false } = {}) {
   $("#pot-th").textContent = pot.th;
   $("#pot-en").textContent = `${pot.en} nam ya`;
   $("#pot-desc").textContent = pot.desc;
+  $("#pot-ing").textContent = pot.ing;
   const tag = $("#pot-tag");
   tag.textContent = pot.tag;
   tag.hidden = !pot.tag;
@@ -276,26 +283,6 @@ sideButtons.forEach((b, i) => b.addEventListener("click", () => {
   b.classList.add("crunch");
   crunch();
 }));
-
-// ---------- Menu tabs ----------
-const tabs = $$('.tabs [role="tab"]');
-function selectTab(tab) {
-  for (const t of tabs) {
-    const selected = t === tab;
-    t.setAttribute("aria-selected", String(selected));
-    t.tabIndex = selected ? 0 : -1;
-    document.getElementById(t.getAttribute("aria-controls")).hidden = !selected;
-  }
-}
-tabs.forEach((tab, i) => {
-  tab.addEventListener("click", () => selectTab(tab));
-  tab.addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
-    selectTab(next);
-    next.focus();
-  });
-});
 
 // ---------- Fade sections in as they scroll into view ----------
 const revealObserver = new IntersectionObserver((entries) => {

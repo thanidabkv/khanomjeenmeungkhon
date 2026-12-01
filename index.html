@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@600;700&family=Grape+Nuts&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <a class="skip" href="#main">ข้ามไปยังเนื้อหา / Skip to content</a>
@@ -31,7 +31,7 @@
         <a href="#story">Story</a>
         <a href="#city">City</a>
         <a href="#nam-ya">Nam Ya</a>
-        <a href="#menu">Menu</a>
+        <a href="info.html">Menu</a>
         <a href="#how-to-eat">How to Eat</a>
         <a href="#dessert">Desserts</a>
         <a href="#visit">Visit</a>
@@ -55,17 +55,18 @@
     <!-- HERO -->
     <section class="hero" id="top">
       <div class="hero__media">
-        <img class="hero__img" src="assets/img/hero-curries.jpg" alt="Bowls of Southern Thai nam ya curries with crispy pork, seen from above">
+        <img class="hero__img" src="assets/img/hero-noodles.jpg" alt="Coils of fresh khanom jeen rice noodles with dried chilies and basil, next to bowls of nam ya">
         <div class="steam" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       </div>
       <div class="hero__fade"></div>
       <div class="container hero__copy reveal">
+        <div class="hero__card">
         <p class="eyebrow">Southern Thai khanom jeen · since 1977</p>
         <img class="hero__logo" src="assets/logo-full-white.png" alt="ขนมจีนเมืองคอน ถนนพานยม" width="360" height="234">
         <h1 class="sr-only">ขนมจีนเมืองคอน ถนนพานยม</h1>
         <p class="hero__lede">A legend that so many long to taste. The original, secret-recipe dishes of Mueang Khon, cooked from the heart, the Southern way.</p>
         <div class="actions">
-          <a class="btn btn--primary" href="#menu">View the menu →</a>
+          <a class="btn btn--primary" href="info.html">View the menu →</a>
           <a class="btn btn--outline" href="#nam-ya">Meet the five curries</a>
         </div>
         <dl class="infostrip">
@@ -73,6 +74,7 @@
           <div><dt>Where</dt><dd>Thanon Phanyom, Nakhon Si Thammarat</dd></div>
           <div><dt>Call</dt><dd><a href="tel:+6675342615">075-342-615</a></dd></div>
         </dl>
+        </div>
       </div>
       <a class="scrollcue" href="#story" aria-label="Scroll to story"><span>Scroll</span><i></i></a>
     </section>
@@ -103,9 +105,9 @@
               <figcaption><b>วันนี้ · Today</b> Still cooked from the heart, every morning, for locals and travellers.</figcaption>
             </figure>
           </div>
-          <label class="timeline__label" for="timeline-range">Drag through the years</label>
+          <label class="timeline__label hand" for="timeline-range">drag or tap a year →</label>
           <input class="timeline__range" id="timeline-range" type="range" min="0" max="2" step="1" value="0" aria-valuetext="1977">
-          <div class="timeline__ticks" aria-hidden="true"><span>1977</span><span>รุ่นสู่รุ่น</span><span>Today</span></div>
+          <div class="timeline__ticks"><button type="button" data-step="0">1977</button><button type="button" data-step="1">รุ่นสู่รุ่น</button><button type="button" data-step="2">Today</button></div>
         </div>
       </div>
       <div class="container pillars">
@@ -124,6 +126,17 @@
           <h3>ปรุงด้วยใจ</h3>
           <p>Nothing rushed, nothing made to impress. Made so that you come back.</p>
         </article>
+      </div>
+    </section>
+
+    <!-- PULL QUOTE -->
+    <section class="quote" aria-label="Pull quote">
+      <div class="container">
+        <p class="quote__mark" aria-hidden="true">“</p>
+        <blockquote class="quote__text reveal">
+          <p>Nothing is rushed, and nothing is made to impress.<br>It is made so that you will come back.</p>
+        </blockquote>
+        <div class="quote__rule" aria-hidden="true"><span></span><img src="assets/quote-mark.png" alt="" width="44" height="40"><span></span></div>
       </div>
     </section>
 
@@ -220,6 +233,7 @@
               <div class="meter"><span>Heat</span><span class="meter__bar" id="pot-heat" style="--v:1"></span></div>
               <div class="meter"><span>Richness</span><span class="meter__bar" id="pot-rich" style="--v:4"></span></div>
             </div>
+            <p class="ingredients"><span>Main ingredients · ส่วนผสมหลัก</span><span id="pot-ing">Fish, coconut milk, fingerroot, lemongrass, galangal, dried chilies</span></p>
             <div class="bestside" id="best-side">
               <img id="best-img" src="assets/img/todmun.jpg" alt="">
               <div>
@@ -252,75 +266,22 @@
       </div>
     </section>
 
-    <!-- MENU -->
+    <!-- MENU teaser → Restaurant Info page -->
     <section class="section section--surface" id="menu">
-      <div class="container">
-        <div class="reveal">
-          <p class="eyebrow">Menu · เมนู</p>
-          <h2 class="h2">เมนูของเรา <span class="accent accent--inline">Our menu</span></h2>
-        </div>
-
-        <div class="tabs" role="tablist" aria-label="Menu categories">
-          <button role="tab" id="tab-noodles" aria-controls="panel-noodles" aria-selected="true">ขนมจีน <small>Khanom jeen</small></button>
-          <button role="tab" id="tab-curries" aria-controls="panel-curries" aria-selected="false" tabindex="-1">แกง &amp; ต้ม <small>Curries</small></button>
-          <button role="tab" id="tab-sides" aria-controls="panel-sides" aria-selected="false" tabindex="-1">ของทอด &amp; กับข้าว <small>Sides</small></button>
-          <button role="tab" id="tab-desserts" aria-controls="panel-desserts" aria-selected="false" tabindex="-1">ของหวาน <small>Desserts</small></button>
-        </div>
-
-        <div class="panel" role="tabpanel" id="panel-noodles" aria-labelledby="tab-noodles">
-          <ul class="prices">
-            <li><span class="item">ขนมจีน ชุดใหญ่<small>4 น้ำยา · serves a table</small></span><span class="price">200.-<small>/ ชุด</small></span></li>
-            <li><span class="item">ขนมจีน ชุดเล็ก<small>3 น้ำยา</small></span><span class="price">100.-<small>/ ชุด</small></span></li>
-            <li><span class="item">ขนมจีนราด</span><span class="price">30.-<small>/ จาน</small></span></li>
-            <li><span class="item">ขนมจีนเปล่า<small>noodles only</small></span><span class="price">30.-<small>/ จาน</small></span></li>
-            <li><span class="item">ขนมจีนแกงเขียวหวาน<small>ไก่ / เนื้อ · chicken / beef</small></span><span class="price">40.- / 50.-</span></li>
-            <li><span class="item">ขนมจีนน้ำยา (เนื้อปูแท้)<small>real crab meat</small></span><span class="price">70.-<small>/ จาน</small></span></li>
-            <li><span class="item">น้ำยาปู (เนื้อปูม้าแท้)<small>blue swimmer crab, by the bowl</small></span><span class="price">120.-<small>/ ถ้วย</small></span></li>
+      <div class="container nextband reveal">
+        <img class="photo" src="assets/img/five-pots.jpg" alt="Khanom jeen noodles surrounded by five bowls of nam ya" loading="lazy">
+        <div>
+          <p class="eyebrow">เมนู · Restaurant info</p>
+          <h2 class="h2">หิวหรือยัง? <span class="nextband__en">Hungry yet? Plan your visit</span></h2>
+          <p class="body-l">ดูเมนูและราคาทั้งหมด วิธีสั่ง และวิธีเดินทางมาร้าน</p>
+          <p class="muted">See the full menu and prices, how to order, and how to find us on Thanon Phanyom.</p>
+          <ul class="chips">
+            <li><a href="info.html#menu">เมนู &amp; ราคา <small>Menu &amp; prices</small></a></li>
+            <li><a href="info.html#order">วิธีสั่ง <small>How to order</small></a></li>
+            <li><a href="info.html#getting-there">เวลา &amp; แผนที่ <small>Hours &amp; map</small></a></li>
           </ul>
+          <a class="btn btn--primary" href="info.html">ดูเมนูทั้งหมด · See the full menu →</a>
         </div>
-
-        <div class="panel" role="tabpanel" id="panel-curries" aria-labelledby="tab-curries" hidden>
-          <ul class="prices">
-            <li><span class="item">แกงส้มปลากระพงสับปะรด<small>sour curry with sea bass &amp; pineapple</small></span><span class="price">100.-<small>/ ถ้วย</small></span></li>
-            <li><span class="item">แกงเนื้อ<small>goes well with rice and khanom jeen</small></span><span class="price">60.-<small>/ ถ้วย</small></span></li>
-            <li><span class="item">แกงเขียวหวานไก่</span><span class="price">60.-<small>/ ถ้วย</small></span></li>
-            <li><span class="item">แกงพริกดูกหมู</span><span class="price">60.-<small>/ ถ้วย</small></span></li>
-            <li><span class="item">มัสมั่นไก่</span><span class="price">60.-<small>/ ชิ้น</small></span></li>
-            <li><span class="item">ต้มมะระยัดไส้</span><span class="price">70.-<small>/ โถ</small></span></li>
-            <li><span class="item">ต้มจืดผักกาดดองหมู</span><span class="price">70.-<small>/ โถ</small></span></li>
-            <li><span class="item">ข้าวยำปักษ์ใต้<small>Southern rice salad · plate / box</small></span><span class="price">35.- / 40.-</span></li>
-          </ul>
-        </div>
-
-        <div class="panel" role="tabpanel" id="panel-sides" aria-labelledby="tab-sides" hidden>
-          <ul class="prices">
-            <li><span class="item">ปีกไก่ทอด</span><span class="price">60.-<small>/ ชุด</small></span></li>
-            <li><span class="item">ทอดมันกุ้งใบเล็บครุฑ</span><span class="price">60.-<small>/ ชุด</small></span></li>
-            <li><span class="item">หมูกรอบ</span><span class="price">70.-<small>/ ชิ้น</small></span></li>
-            <li><span class="item">ปลาดุกทอดขมิ้น</span><span class="price">70.-<small>/ ตัว</small></span></li>
-            <li><span class="item">หมูหวาน</span><span class="price">70.-<small>/ จาน</small></span></li>
-            <li><span class="item">ไข่พะโล้</span><span class="price">70.-<small>/ ถ้วย</small></span></li>
-          </ul>
-          <div class="cards cards--4">
-            <figure><img src="assets/img/friedchicken.jpg" alt="ไก่ทอด fried chicken" loading="lazy"><figcaption>ไก่ทอด</figcaption></figure>
-            <figure><img src="assets/img/porkbelly.jpg" alt="หมูกรอบ crispy pork belly" loading="lazy"><figcaption>หมูกรอบ</figcaption></figure>
-            <figure><img src="assets/img/chickenskin.jpg" alt="หนังไก่กรอบ crispy chicken skin" loading="lazy"><figcaption>หนังไก่กรอบ</figcaption></figure>
-            <figure><img src="assets/img/todmun.jpg" alt="ทอดมันกุ้งปักษ์ใต้ Southern shrimp fritters" loading="lazy"><figcaption>ทอดมันกุ้งปักษ์ใต้</figcaption></figure>
-          </div>
-        </div>
-
-        <div class="panel" role="tabpanel" id="panel-desserts" aria-labelledby="tab-desserts" hidden>
-          <ul class="prices">
-            <li><span class="item">ขนมกวนขาว<small>coconut cream pudding · signature</small></span><span class="price">30.-</span></li>
-            <li><span class="item">ขนมรวมมิตร<small>Thai mixed dessert in coconut milk</small></span><span class="price">30.-</span></li>
-          </ul>
-          <div class="cards cards--2">
-            <figure><img src="assets/img/kuankao.jpg" alt="ขนมกวนขาว coconut cream pudding with toasted mung beans" loading="lazy"><figcaption>ขนมกวนขาว</figcaption></figure>
-            <figure><img src="assets/img/ruammit.jpg" alt="ขนมรวมมิตร mixed dessert in coconut milk" loading="lazy"><figcaption>ขนมรวมมิตร</figcaption></figure>
-          </div>
-        </div>
-
-        <p class="note">Prices in Thai baht. Menu and prices may change, please check with the shop.</p>
       </div>
     </section>
 
@@ -369,11 +330,24 @@
           <p class="accent">Southern Thai Coconut Rice Pudding</p>
           <p class="body-l">ขนมหวานพื้นบ้านโบราณของจังหวัดนครศรีธรรมราช</p>
           <p class="muted">A rare, heritage dessert: melt-in-your-mouth rice pudding with a rich, savory salted coconut cream, topped with crunchy toasted mung beans. Few places still make it, so eat it while you can.</p>
-          <p class="bigprice">30.- <small>also try ขนมรวมมิตร, 30.-</small></p>
+          <dl class="raredetail">
+            <div><dt>What’s in it · ส่วนผสม</dt><dd>Soft rice pudding, salted coconut cream and toasted mung beans</dd></div>
+            <div><dt>Price · ราคา</dt><dd><b>30.-</b> · signature dessert</dd></div>
+          </dl>
+          <div class="alsotry">
+            <img src="assets/img/ruammit-card.jpg" alt="ขนมรวมมิตร mixed dessert in coconut milk" loading="lazy" width="120" height="84">
+            <div>
+              <p class="alsotry__label">Also try · ลองด้วย</p>
+              <p class="alsotry__name">ขนมรวมมิตร</p>
+              <p class="muted">Thai mixed dessert in coconut milk · 30.-</p>
+            </div>
+          </div>
+          <a class="btn btn--outline" href="info.html#desserts">Find it on the menu →</a>
         </div>
         <figure class="dessert__fig slow-reveal">
           <span class="badge">★ Signature dessert</span>
-          <img class="photo" src="assets/img/kuankao.jpg" alt="ขนมกวนขาว in a white bowl with toasted mung beans" loading="lazy">
+          <img class="photo" src="assets/img/kuankao-rare.jpg" alt="ขนมกวนขาว squares topped with toasted mung beans" loading="lazy">
+          <figcaption class="hand">Photo: Khanom Jeen Mueang Khon</figcaption>
         </figure>
       </div>
     </section>
@@ -390,14 +364,48 @@
             <div><dt>Phone</dt><dd><a href="tel:+6675342615">075-342-615</a> · <a href="tel:+66898718867">089-871-8867</a></dd></div>
             <div><dt>Facebook</dt><dd>ร้านขนมจีนเมืองคอน ถนนพานยม</dd></div>
           </dl>
+          <p class="hand hand--lg">Come hungry, and come before the pots run low.</p>
           <div class="actions">
             <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&query=%E0%B8%82%E0%B8%99%E0%B8%A1%E0%B8%88%E0%B8%B5%E0%B8%99%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%AD%E0%B8%99+%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%9E%E0%B8%B2%E0%B8%99%E0%B8%A2%E0%B8%A1" target="_blank" rel="noopener">Open in Google Maps →</a>
             <a class="btn btn--outline" href="tel:+6675342615">Call 075-342-615</a>
+            <a class="btn btn--outline" href="info.html">Restaurant info →</a>
           </div>
         </div>
-        <div class="map reveal">
+        <div class="visit__maps reveal">
+          <!-- Illustrated visit map (Figma "06 · Visit" map, 628 × 490) -->
+          <div class="vmap">
+            <div class="vmap__stage">
+              <img class="vmap__blocks" src="assets/map/visit/blocks.svg" alt="" width="580" height="432">
+              <img class="vmap__templeblock" src="assets/map/visit/temple-block.svg" alt="" width="86" height="126">
+              <img class="vmap__roads" src="assets/map/visit/roads.svg" alt="" width="640" height="492">
+              <img class="vmap__roadv" src="assets/map/visit/road-v.svg" alt="" width="20" height="480">
+              <img class="vmap__chedi" src="assets/map/visit/chedi.svg" alt="" width="34" height="50">
+              <img class="vmap__route" src="assets/map/visit/walking-route.svg" alt="" width="628" height="480">
+              <img class="vmap__pin" src="assets/map/restaurant-pin.svg" alt="" width="44" height="44">
+              <span class="vmap__road vmap__road--panyom">Thanon Panyom</span>
+              <span class="vmap__road vmap__road--ratch">Ratchadamnoen Rd</span>
+              <span class="vmap__road vmap__road--walk">≈10 min walk</span>
+              <span class="vmap__label vmap__label--temple">Wat Phra Mahathat</span>
+              <span class="vmap__compass" aria-hidden="true"><img src="assets/map/compass-ring.svg" alt="" width="38" height="38"><img class="vmap__north" src="assets/map/compass-arrow.svg" alt="" width="12" height="14"><b>N</b></span>
+              <span class="vmap__scale">Illustrated map, not to scale</span>
+              <div class="peek peek--vshop">
+                <button class="peek__hit" type="button" aria-expanded="false" aria-controls="peek-vshop">
+                  <span class="peek__pill">Hover to peek</span>
+                  <span class="peek__label">Khanom Jeen<br>Mueang Khon</span>
+                </button>
+                <div class="peek__card" id="peek-vshop">
+                  <img src="assets/img/peek-shop.jpg" alt="Khanom jeen noodles in a basket with nam ya curries" decoding="async">
+                  <p class="peek__name">Khanom Jeen Mueang Khon</p>
+                  <p class="peek__meta">Open daily 08:00–15:30 · Thanon Panyom</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        <div class="map map--small">
           <iframe title="Map: Khanom Jeen Mueang Khon, Thanon Phanyom" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
             src="https://www.google.com/maps?q=%E0%B8%82%E0%B8%99%E0%B8%A1%E0%B8%88%E0%B8%B5%E0%B8%99%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%AD%E0%B8%99+%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%9E%E0%B8%B2%E0%B8%99%E0%B8%A2%E0%B8%A1+%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%98%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%A3%E0%B8%B2%E0%B8%8A&output=embed"></iframe>
+        </div>
         </div>
       </div>
     </section>
@@ -407,16 +415,17 @@
     <div class="container footer__grid">
       <div>
         <img class="footer__logo" src="assets/logo-full-white.png" alt="ขนมจีนเมืองคอน ถนนพานยม" width="200" height="130">
+        <p class="hand footer__en">(Khanom Jeen Mueang Khon, Thanon Phanyom)</p>
         <p class="accent">เพราะเราปรุงด้วยใจ<br>ปักษ์ใต้บ้านเรา…</p>
         <p class="muted">Because we cook from the heart, the Southern way.</p>
       </div>
-      <div><h4>Explore</h4><a href="#story">Story</a><a href="#city">City</a><a href="#nam-ya">Nam Ya</a><a href="#menu">Menu</a><a href="#dessert">Desserts</a></div>
+      <div><h4>Explore</h4><a href="#story">Story</a><a href="#city">City</a><a href="#nam-ya">Nam Ya</a><a href="info.html">Menu</a><a href="#dessert">Desserts</a></div>
       <div><h4>Visit</h4><p>เปิดทุกวัน 08:00 – 15:30</p><p>ถนนพานยม, นครศรีธรรมราช</p><p><a href="tel:+6675342615">075-342-615</a></p></div>
       <div><h4>Follow</h4><p>Facebook</p><p>Google Reviews</p></div>
     </div>
     <div class="container credits">
       <h4>Photo credits</h4>
-      <p>Food and restaurant photos: ขนมจีนเมืองคอน ถนนพานยม.
+      <p>Words: Thanida Boonkangvan. Food and restaurant photos: ขนมจีนเมืองคอน ถนนพานยม.
         Wat Phra Mahathat: <a href="https://commons.wikimedia.org/wiki/File:Wat_Phra_Mahathat_Woramahawihan,_Nakhon_Si_Thammarat.jpg" target="_blank" rel="noopener">Preecha.MJ</a>,
         chedi with pigeons: <a href="https://commons.wikimedia.org/wiki/File:%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%E0%B8%A2%E0%B8%AD%E0%B8%94%E0%B8%97%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%A8%E0%B8%A3%E0%B8%B5.jpg" target="_blank" rel="noopener">Pthawatc</a>,
         all via Wikimedia Commons under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
@@ -427,6 +436,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=7" defer></script>
+  <script src="script.js?v=8" defer></script>
 </body>
 </html>

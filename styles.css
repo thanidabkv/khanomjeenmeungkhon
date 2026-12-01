@@ -497,3 +497,116 @@ figcaption { font-size: 13px; color: var(--gray); margin-top: 12px; }
 @keyframes pop { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) { .bestside.pop { animation: none; } }
 @media (max-width: 480px) { .bestside { grid-template-columns: 1fr auto; } .bestside img { display: none; } }
+
+/* =====================================================================
+   Hi-Fi v1 refresh (from the Figma "Hi-Fi v1" page)
+   ===================================================================== */
+.hand { font-family: "Grape Nuts", cursive; font-style: normal; letter-spacing: 0; }
+.hand--lg { font-size: 26px; line-height: 1.3; color: var(--gray); margin: 4px 0 28px; }
+
+/* hero: full-bleed photo with a dark title card (Figma layout, current text) */
+.hero { align-items: flex-end; padding-bottom: 110px; }
+.hero__media { width: 100%; }
+.hero__fade { inset: 0; right: auto; width: 100%; background: linear-gradient(180deg, rgba(1, 0, 1, 0.45), transparent 22%, transparent 70%, rgba(1, 0, 1, 0.35)); }
+.hero__card { max-width: 600px; padding: 32px 36px 34px; background: var(--surface); }
+.hero__card .eyebrow { margin-bottom: 14px; }
+.hero__card .hero__logo { width: min(280px, 60vw); margin: 0 0 18px; }
+.hero__card .hero__lede { font-size: 20px; margin-bottom: 22px; }
+.hero__card .infostrip { margin-top: 26px; border-radius: 12px; gap: 10px 28px; padding: 14px 20px; background: rgba(1, 0, 1, 0.6); }
+
+/* story timeline: handwritten captions, tappable years */
+.timeline__frame figcaption { font: 17px/1.35 "Grape Nuts", cursive; color: var(--copper-light); }
+.timeline__frame figcaption b { font: 600 13px/1.4 var(--f-body); color: var(--cream); letter-spacing: .06em; }
+.timeline__label.hand { font-size: 15px; color: var(--gray); }
+.timeline__ticks button { padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.timeline__ticks button:hover, .timeline__ticks button.is-active { color: var(--copper-light); opacity: 1; }
+
+/* pull quote */
+.quote { padding: 56px 0 96px; background: var(--ink); text-align: center; }
+.quote__mark { font: 600 120px/0.9 var(--f-latin-display); color: var(--copper); height: 90px; }
+.quote__text p { max-width: 980px; margin: 0 auto; font: clamp(28px, 3.3vw, 46px)/1.35 "Grape Nuts", cursive; color: var(--cream); }
+.quote__rule { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 36px; }
+.quote__rule span { width: 80px; height: 1px; background: var(--copper); }
+.quote__rule img { width: 44px; height: 40px; object-fit: contain; }
+
+/* five pots: ingredients */
+.ingredients { display: grid; gap: 4px; margin: -8px 0 22px; }
+.ingredients span:first-child { font: 600 12px/1.3 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--gray); }
+.ingredients span:last-child { font-size: 15px; color: rgba(239, 239, 239, 0.85); }
+
+/* menu teaser band */
+.nextband { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+.nextband .photo { aspect-ratio: 410 / 240; }
+.nextband__en { display: block; margin-top: 6px; font: 600 clamp(24px, 2.4vw, 32px)/1.2 var(--f-latin-display); color: var(--cream); opacity: .9; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 26px; padding: 0; list-style: none; }
+.chips a { display: inline-flex; align-items: baseline; gap: 8px; padding: 7px 14px; border: 1px solid var(--copper); border-radius: 999px; color: var(--cream); font: 500 14px/1.2 var(--f-body); text-decoration: none; transition: background-color .15s, color .15s; }
+.chips a small { font-size: 12px; color: var(--gray); }
+.chips a:hover { background: var(--copper); color: var(--ink); }
+.chips a:hover small { color: var(--ink); }
+
+/* dessert: "The Rare One" details */
+.raredetail { display: grid; gap: 16px; margin: 24px 0 22px; padding-top: 22px; border-top: 1px solid var(--brown); }
+.raredetail dt { font: 600 12px/1.3 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--copper); margin-bottom: 4px; }
+.raredetail dd { font-size: 16px; }
+.raredetail b { font: 600 22px/1 var(--f-latin-display); color: var(--copper); }
+.alsotry { display: flex; align-items: center; gap: 16px; max-width: 520px; padding: 12px; margin-bottom: 26px; border: 1px solid var(--brown); border-radius: 10px; }
+.alsotry img { width: 120px; height: 84px; object-fit: cover; border-radius: 6px; flex: none; }
+.alsotry__label { font: 600 12px/1.3 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--copper); }
+.alsotry__name { font: 600 17px/1.4 var(--f-thai-display); }
+.dessert__fig figcaption.hand { font-size: 16px; color: var(--copper); }
+
+/* visit: illustrated map above a smaller Google Map */
+.visit__maps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; min-width: 0; }
+.vmap { max-width: 100%; }
+.map--small, .map--small iframe { min-height: 260px; }
+
+/* illustrated visit map (Figma 628 × 490). --u = one Figma pixel */
+.vmap { container-type: inline-size; border-radius: 8px; }
+.vmap__stage { --u: calc(100cqw / 628); position: relative; aspect-ratio: 628 / 490; overflow: hidden; border-radius: 8px; background: var(--brown); font-family: var(--f-body); }
+.vmap__stage > * { position: absolute; }
+.vmap__blocks { left: calc(24 * var(--u)); top: calc(24 * var(--u)); width: calc(580 * var(--u)); height: auto; }
+.vmap__templeblock { left: calc(206 * var(--u)); top: calc(330 * var(--u)); width: calc(86 * var(--u)); height: auto; }
+.vmap__roads { left: calc(-6 * var(--u)); top: calc(-6 * var(--u)); width: calc(640 * var(--u)); height: auto; }
+.vmap__roadv { left: calc(290 * var(--u)); top: 0; width: calc(20 * var(--u)); height: auto; }
+.vmap__chedi { left: calc(232 * var(--u)); top: calc(352 * var(--u)); width: calc(34 * var(--u)); height: auto; }
+.vmap__route { left: 0; top: 0; width: 100%; height: auto; }
+.vmap__pin { left: calc(509 * var(--u)); top: calc(60 * var(--u)); width: calc(44 * var(--u)); height: auto; }
+.vmap__road { color: var(--copper-light); font-weight: 600; white-space: nowrap; line-height: 1; }
+.vmap__road--panyom { left: calc(321 * var(--u)); top: calc(96 * var(--u)); font-size: calc(11 * var(--u)); letter-spacing: .08em; }
+.vmap__road--ratch { left: calc(274 * var(--u)); top: calc(231 * var(--u)); font-size: calc(13 * var(--u)); letter-spacing: .04em; transform: translate(-50%, -50%) rotate(-90deg); }
+.vmap__road--walk { left: calc(320 * var(--u)); top: calc(220 * var(--u)); font-size: calc(13 * var(--u)); letter-spacing: .04em; }
+.vmap__label { padding: calc(5 * var(--u)) calc(12 * var(--u)); border-radius: 14px; background: var(--copper-light); color: var(--surface); font-size: calc(13 * var(--u)); font-weight: 500; white-space: nowrap; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45); }
+.vmap__label--temple { left: calc(176 * var(--u)); top: calc(410 * var(--u)); }
+.vmap__compass { left: calc(548 * var(--u)); top: calc(400 * var(--u)); width: calc(40 * var(--u)); height: calc(40 * var(--u)); }
+.vmap__compass img { position: absolute; left: 2.5%; top: 2.5%; width: 95%; height: auto; }
+.vmap__compass .vmap__north { left: 35%; top: 17.5%; width: 30%; }
+.vmap__compass b { position: absolute; left: 0; right: 0; top: 55%; text-align: center; color: var(--copper); font-size: calc(10 * var(--u)); line-height: 1; }
+.vmap__scale { left: calc(550 * var(--u)); top: calc(464 * var(--u)); transform: translateX(-50%); color: var(--gray); font: calc(13 * var(--u)) / 1 "Grape Nuts", cursive; white-space: nowrap; }
+.vmap__stage > .peek { inset: 0; pointer-events: none; }
+.peek--vshop .peek__hit { left: calc(470 * var(--u)); top: calc(24 * var(--u)); width: calc(124 * var(--u)); height: calc(150 * var(--u)); justify-content: space-between; padding: calc(4 * var(--u)) 0 calc(4 * var(--u)); }
+.peek--vshop .peek__pill { font-size: calc(11 * var(--u)); padding: calc(3 * var(--u)) calc(9 * var(--u)); }
+.peek--vshop .peek__label { padding: calc(4 * var(--u)) calc(9 * var(--u)); border-radius: 12px; font-size: calc(11 * var(--u)); gap: 0; }
+.peek--vshop .peek__card { left: calc(118 * var(--u)); top: calc(22 * var(--u)); width: calc(286 * var(--u)); gap: calc(6 * var(--u)); padding: calc(10 * var(--u)) calc(10 * var(--u)) calc(12 * var(--u)); transform-origin: right top; }
+.peek--vshop .peek__card img { height: calc(150 * var(--u)); }
+.peek--vshop .peek__name, .peek--vshop .peek__meta { font-size: calc(13 * var(--u)); }
+
+/* footer */
+.footer__en { margin-top: 8px; font-size: 16px; color: var(--copper-light); }
+
+@media (max-width: 1100px) {
+  .nextband { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 860px) {
+  .hero { padding-bottom: 0; }
+  .hero__media { position: relative; height: 360px; }
+  .hero__card { max-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 28px var(--gutter) 36px; }
+  .vmap { container-type: normal; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .vmap__stage { width: 560px; --u: calc(560px / 628); }
+  .quote { padding: 32px 0 72px; }
+  .quote__mark { font-size: 88px; height: 66px; }
+  .hand--lg { font-size: 22px; }
+}
+@media (max-width: 480px) {
+  .hero__media { height: 280px; }
+  .alsotry img { width: 92px; height: 70px; }
+}
