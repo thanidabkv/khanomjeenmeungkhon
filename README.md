@@ -17,6 +17,7 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` or host the fol
 - Menu teaser that leads to `info.html`: header, quick-facts band, the full menu in three columns (Thai first, English underneath, ★ = signature), “Good with your plate” photos, how to order, getting there with an illustrated map
 - How to Eat, plus a "tap to taste" pairing guide with a crunch sound when sound is on
 - Signature dessert (กวนขาว) that fades in slowly, with what’s in it, the price, an “Also try ขนมรวมมิตร” card and a link to the menu
+- Special guests: a photo wall of famous visitors and their notes, with Google (4.2★, 1.8K reviews) and Facebook (90% recommend, 803 reviews) scores, from the restaurant's Canva intro post
 - Visit: hours, address, phone, “Come hungry, and come before the pots run low.”, an illustrated map with a hover/tap peek above a smaller Google Map; photo credits in the footer
 - Works on phones; respects "reduce motion"
 
@@ -56,6 +57,8 @@ Then open http://localhost:8000.
 - **Thai copy on `info.html`** (how-to-order and getting-there steps) and the **main ingredients** per curry came from the Figma file or were written for the site. Ask the family to check them.
 - **Signature ★ marks** on the menu follow the Figma design, not the official menu.
 - **Facebook button** on `info.html` opens a Facebook search, not the page itself. Swap in the real page link.
+- **Review scores** (Google 4.2★ from 1.8K, Facebook 90% from 803) are copied from the Canva intro post, so they will drift. Update them now and then.
+- **Special guests photos** are not captioned with names. Add names only if the guests are happy to be named.
 - **Heat/richness levels (น้ำพริก set as the mildest), best side dishes and pairings** in the Five Pots and Tap-to-taste features are a best guess. Ask the family to confirm.
 - **Timeline:** only 1977 and "today" are facts. Add real family milestones (who started it, who cooks now) and old photos if there are any.
 - **Photo credits / permission:** food photos come from the restaurant's Canva decks; confirm they can be published. Two photos come from Wikimedia Commons under CC BY-SA 4.0 and are credited in the footer:

@@ -95,3 +95,10 @@
   .goodwith__row { gap: 16px; }
   .goodwith figcaption b { font-size: 16px; }
 }
+
+/* storefront: look for this sign */
+.storefront { margin-top: 20px; display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 18px; align-items: center; }
+.storefront img { width: 160px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; }
+.storefront figcaption { margin: 0; color: var(--cream); }
+.storefront figcaption b { display: block; font: 600 20px/1.3 var(--f-thai-display); }
+.storefront figcaption span { font: 18px/1.3 "Grape Nuts", cursive; color: var(--copper-light); }
